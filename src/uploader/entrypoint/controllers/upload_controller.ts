@@ -1,7 +1,7 @@
 import type TokenValidator from "../../helpers/token_validator.js";
 import type { Request, Response } from "express";
 import type ICloudStorage from "../../services/icloud_storage.js";
-import type File from "../../models/file.js";
+import type File from "../../data/model/file.js";
 
 export default class UploadController {
     private readonly cloudStorage: ICloudStorage

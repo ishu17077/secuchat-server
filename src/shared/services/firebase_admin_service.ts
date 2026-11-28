@@ -12,8 +12,8 @@ export default class FirebaseAdminService {
         return this
     }
 
-    private _firebaseApp: admin.app.App | null = null
-    public get firebaseApp(): admin.app.App | null {
+    private _firebaseApp: admin.App | null = null
+    public get firebaseApp(): admin.App | null {
         return this._firebaseApp
     }
 
@@ -29,7 +29,7 @@ export default class FirebaseAdminService {
         }
 
         try {
-            this._firebaseApp = admin.initializeApp({ credential: admin.credential.cert(adminConfig) })
+            this._firebaseApp = admin.initializeApp({ credential: admin.cert(adminConfig) })
             console.log("Firebase Admin SDK initialized successfully")
         } catch (err) {
             console.error("Firebase initialization error:", err)

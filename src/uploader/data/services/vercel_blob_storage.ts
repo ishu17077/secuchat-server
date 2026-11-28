@@ -1,6 +1,6 @@
 // import { handleUpload, type HandleUploadBody } from "@vercel/blob/client"
 import type ICloudStorage from "../../services/icloud_storage.js";
-import type File from "../../models/file.js";
+import type File from "../model/file.js";
 import { put } from "@vercel/blob";
 
 const crypto = globalThis.crypto;
@@ -22,7 +22,7 @@ export default class VercelBlobStorage implements ICloudStorage {
         }
     }
 
-    public async retrieve(id: string): Promise<File> {
+    public async retrieve(id: string): Promise<string> {
         throw new Error("Method not implemented.");
     }
 }
