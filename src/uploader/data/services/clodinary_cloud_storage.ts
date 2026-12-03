@@ -1,4 +1,4 @@
-import type File from "../model/file.js";
+import type File from "../../domain/file.js";
 import type ICloudStorage from "../../services/icloud_storage.js";
 import cld, { type UploadApiErrorResponse } from 'cloudinary'
 import fs from 'fs'
@@ -17,20 +17,21 @@ export default class CloudinaryCloudStorage implements ICloudStorage {
         });
         this.MAX_SIZE_BYTE = MAX_SIZE_BYTE
     }
-    public async upload(file: File): Promise<string> {
+    public async upload(file: File, filePath: string): Promise<string> {
         try {
+            let path
             return new Promise((resolve, reject) => {
                 const uploadStream = cld.v2.uploader.upload_stream({ folder: "uploads", }, (error, result) => {
                     if (error) return reject(error)
                     resolve(result!.url)
                 });
-                fs.createReadStream(file.path).on('error', (err) => { reject(new UploaderError({ message: "Unprocessable Entity", options: { code: ApiErrorCode.UPLOAD_ERROR, details: "Unable to process this file, something went wrong, please try again" }, statusCode: 502 })) }).pipe(uploadStream)
+                fs.createReadStream(filePath).on('error', (err) => { reject(new UploaderError({ message: "Unprocessable Entity", options: { code: ApiErrorCode.UPLOAD_ERROR, details: "Unable to process this file, something went wrong, please try again" }, statusCode: 502 })) }).pipe(uploadStream)
             })
         } catch (e) {
             console.log(e)
             return Promise.reject(new UploaderError({ message: "Service temperory unavailable", options: { code: ApiErrorCode.TEMPERORILY_UNAVAILABLE, details: "The requested service might be unavailable or down for maintainance" }, statusCode: 503 }))
         } finally {
-            fs.unlink(file.path, (err) => {
+            fs.unlink(filePath, (err) => {
                 if (err) {
                     console.log(err)
                 }
@@ -51,6 +52,14 @@ export default class CloudinaryCloudStorage implements ICloudStorage {
 
         } catch (e) {
             throw new UploaderError({ statusCode: 503, message: "Something went wrong, try again once more", options: { code: ApiErrorCode.TEMPERORILY_UNAVAILABLE, details: ApiErrorDirectory[ApiErrorCode.TEMPERORILY_UNAVAILABLE].description } })
+        }
+    }
+
+    public async delete(id: string): Promise<void> {
+        try {
+            await cld.v2.uploader.destroy(id)
+        } catch (e) {
+            throw new UploaderError({ message: "Something went wrong, please try again", options: { code: ApiErrorCode.UNKNOWN_ERROR }, statusCode: 503 })
         }
     }
 }

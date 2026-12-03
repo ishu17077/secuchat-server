@@ -28,8 +28,10 @@ export enum ApiErrorCode {
     TEMPERORILY_UNAVAILABLE,
     FILE_NOT_SUPPORTED,
     UPLOAD_ERROR,
+    RESOURCE_FORBIDDEN,
     UNKNOWN_ERROR,
     RESOURCE_NOT_FOUND,
+    NOT_FOUND,
 }
 
 
@@ -70,5 +72,13 @@ export const ApiErrorDirectory: Record<ApiErrorCode, ApiErrorInterface> = {
     [ApiErrorCode.UNAUTHORIZED]: {
         code: "UNAUTHORIZED",
         description: "Not authorized to perform this action",
+    },
+    [ApiErrorCode.NOT_FOUND]: {
+        code: "NOT_FOUND",
+        description: "Address or path not found",
+    },
+    [ApiErrorCode.RESOURCE_FORBIDDEN]: {
+        code: "RESOURCE_FORBIDDEN",
+        description: "The asked resource is not available to you."
     }
 }

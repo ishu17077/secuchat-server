@@ -2,6 +2,9 @@ import express from "express"
 import dotenv from "dotenv"
 import morgan from "morgan"
 import CompositionRoot from "./composition_root.js"
+import { ApiSuccess } from "./shared/models/api_success.js"
+import { ApiError, ApiErrorCode, ApiErrorDirectory } from "./shared/models/api_error.js"
+import { errorHandler } from "./shared/middleware/global_error_handler.js"
 
 dotenv.config()
 
@@ -14,7 +17,7 @@ app.use(express.urlencoded({ extended: true }))
 CompositionRoot.configure()
 
 app.get("/", (_req, res) => {
-    res.status(200).json({ status: "ok", service: "secuchat-uploader-service" })
+    res.status(200).json(new ApiSuccess({ message: "All good", statusCode: 200, success: true, data: { status: "ok", service: "secuchat-uploader-service" } }))
 })
 
 app.get("/health", (_req, res) => {
@@ -22,6 +25,12 @@ app.get("/health", (_req, res) => {
 })
 
 app.use("/api", CompositionRoot.uploadRouter())
+
+app.all("/*splat", (req, res) => {
+    return new ApiError({ message: "Error 404", options: { code: ApiErrorCode.NOT_FOUND }, statusCode: 404 })
+})
+
+app.use(errorHandler)
 CompositionRoot.startNotificationService()
 app.listen(PORT, (err: any) => {
     if (err) {
@@ -31,4 +40,4 @@ app.listen(PORT, (err: any) => {
 })
 
 
-console.log(`[${new Date().toISOString()}] Notification service started`)
+console.log(`[${new Date().toLocaleString()}] Notification service started`)

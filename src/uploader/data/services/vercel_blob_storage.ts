@@ -1,6 +1,6 @@
 // import { handleUpload, type HandleUploadBody } from "@vercel/blob/client"
 import type ICloudStorage from "../../services/icloud_storage.js";
-import type File from "../model/file.js";
+import type File from "../../domain/file.js";
 import { put } from "@vercel/blob";
 
 const crypto = globalThis.crypto;
