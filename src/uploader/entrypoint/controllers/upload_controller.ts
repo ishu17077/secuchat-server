@@ -13,6 +13,8 @@ export default class UploadController {
     public async upload(req: Request, res: Response) {
         const { data, file_name, from, to, file_type } = req.body;
         const file: File = req.body as File;
+        
+    
         await this.uploadFileUseCase.execute(file)
     }
 }
