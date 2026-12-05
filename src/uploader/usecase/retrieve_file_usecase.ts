@@ -16,7 +16,7 @@ export default class RetrieveFileUseCase {
             throw new ApiError({ message: "Resource not accessible", options: { code: ApiErrorCode.RESOURCE_FORBIDDEN }, statusCode: 403 })
         }
         const filePath = await this.cloudStorage.retrieve(file.file_id)
-        
+
         return filePath
     }
 }

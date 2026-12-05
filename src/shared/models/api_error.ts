@@ -30,8 +30,10 @@ export enum ApiErrorCode {
     UPLOAD_ERROR,
     RESOURCE_FORBIDDEN,
     UNKNOWN_ERROR,
+    UNPROCESSABLE_IDENTITY,
     RESOURCE_NOT_FOUND,
     NOT_FOUND,
+    BAD_REQUEST,
 }
 
 
@@ -79,6 +81,14 @@ export const ApiErrorDirectory: Record<ApiErrorCode, ApiErrorInterface> = {
     },
     [ApiErrorCode.RESOURCE_FORBIDDEN]: {
         code: "RESOURCE_FORBIDDEN",
-        description: "The asked resource is not available to you."
+        description: "The asked resource is not available to you"
+    },
+    [ApiErrorCode.UNPROCESSABLE_IDENTITY]: {
+        code: "UNPROCESSABLE_IDENTITY",
+        description: "The request is not well defined",
+    },
+    [ApiErrorCode.BAD_REQUEST]: {
+        code: "BAD_REQUEST",
+        description: "The request is malformed"
     }
 }

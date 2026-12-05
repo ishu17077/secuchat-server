@@ -8,3 +8,4 @@ export default interface File {
     file_type: FileType,
 }
 
+export interface FileUploadReq extends Omit<File, "file_id"> { }

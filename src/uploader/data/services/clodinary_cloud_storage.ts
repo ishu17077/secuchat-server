@@ -6,6 +6,7 @@ import axios, { type AxiosInstance } from "axios";
 import { randomUUID } from "crypto";
 import UploaderError from "../../domain/uploader_errors.js";
 import { ApiErrorCode, ApiErrorDirectory } from "../../../shared/models/api_error.js";
+import type { FileUploadReq } from "../../domain/file.js";
 
 
 
@@ -17,7 +18,7 @@ export default class CloudinaryCloudStorage implements ICloudStorage {
         });
         this.MAX_SIZE_BYTE = MAX_SIZE_BYTE
     }
-    public async upload(file: File, filePath: string): Promise<string> {
+    public async upload(file: FileUploadReq, filePath: string): Promise<string> {
         try {
             let path
             return new Promise((resolve, reject) => {
@@ -30,12 +31,6 @@ export default class CloudinaryCloudStorage implements ICloudStorage {
         } catch (e) {
             console.log(e)
             return Promise.reject(new UploaderError({ message: "Service temperory unavailable", options: { code: ApiErrorCode.TEMPERORILY_UNAVAILABLE, details: "The requested service might be unavailable or down for maintainance" }, statusCode: 503 }))
-        } finally {
-            fs.unlink(filePath, (err) => {
-                if (err) {
-                    console.log(err)
-                }
-            })
         }
     }
     public async retrieve(id: string): Promise<string> {
