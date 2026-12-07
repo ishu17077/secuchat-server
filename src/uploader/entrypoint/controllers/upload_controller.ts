@@ -1,4 +1,4 @@
-import type TokenValidator from "../../helpers/token_validator.js";
+import type TokenValidator from "../../../shared/helper/token_validator.js";
 import type { NextFunction, Request, Response } from "express";
 import type ICloudStorage from "../../services/icloud_storage.js";
 import type File from "../../domain/file.js";
@@ -12,7 +12,7 @@ import { ApiError, ApiErrorCode } from "../../../shared/models/api_error.js";
 import { ApiSuccess } from "../../../shared/models/api_success.js";
 
 export default class UploadController {
-    constructor(private readonly uploadFileUseCase: UploadFileUseCase, private readonly retrieveFileUseCase: RetrieveFileUseCase) {}
+    constructor(private readonly uploadFileUseCase: UploadFileUseCase, private readonly retrieveFileUseCase: RetrieveFileUseCase) { }
 
     public async upload(req: Request, res: Response, next: NextFunction) {
         let filePath = null

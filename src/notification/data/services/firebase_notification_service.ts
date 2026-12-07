@@ -21,7 +21,7 @@ export default class FirebaseNotificationService implements INotificationService
             },
             android: {},
             topic: notification.to,
-
+            
         }
         try {
             const response = await this.firebaseMessaging.send(message)

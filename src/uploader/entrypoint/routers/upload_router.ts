@@ -1,14 +1,15 @@
 import express, { type NextFunction } from "express"
 import UploadController from "../controllers/upload_controller.js"
-import { retrieveValidation, uploadValidation, validate } from "../../helpers/validators.js"
-import TokenValidator from "../../helpers/token_validator.js"
-import FirebaseTokenService from "../../data/services/firebase_token_service.js"
+import { retrieveValidation, uploadValidation } from "../../helpers/validators.js"
+import TokenValidator from "../../../shared/helper/token_validator.js"
+import FirebaseTokenService from "../../../shared/data/service/firebase_token_service.js"
 import type ServiceAccount from "../../../shared/models/service_account.js"
-import type ITokenService from "../../services/itoken_service.js"
+import type ITokenService from "../../../shared/services/itoken_service.js"
 import type ICloudStorage from "../../services/icloud_storage.js"
 import UploadFileUseCase from "../../usecase/upload_file_usecase.js"
 import RetrieveFileUseCase from "../../usecase/retrieve_file_usecase.js"
 import type IUploaderRepository from "../../services/iuploader_repository.js"
+import { validate } from "../../../shared/helper/validate.js"
 
 export default class UploadRouter {
     public static configure(tokenValidator: TokenValidator, cloudStorage: ICloudStorage, uploaderRepository: IUploaderRepository): express.Router {

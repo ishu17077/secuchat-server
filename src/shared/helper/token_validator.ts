@@ -1,8 +1,8 @@
 import * as admin from "firebase-admin"
 import type ITokenService from "../services/itoken_service.js";
 import { type Request, type Response, type NextFunction } from "express"
-import UploaderError from "../domain/uploader_errors.js";
-import { ApiErrorCode, ApiErrorDirectory } from "../../shared/models/api_error.js";
+import UploaderError from "../../uploader/domain/uploader_errors.js";
+import { ApiErrorCode, ApiErrorDirectory } from "../models/api_error.js";
 
 
 export default class TokenValidator {

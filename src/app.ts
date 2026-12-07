@@ -33,7 +33,7 @@ app.all("/{*splat}", (_req, _res, next) => {
 
 app.use(errorHandler)
 
-CompositionRoot.startNotificationService()
+// CompositionRoot.startNotificationService()
 
 app.listen(PORT, (err: any) => {
     if (err) {

@@ -2,11 +2,11 @@ import type ServiceAccount from "./shared/models/service_account.js"
 import FirebaseNotificationService from "./notification/data/services/firebase_notification_service.js"
 import FirebaseNotifications from "./notification/helpers/firebase_notifications.js"
 import type INotificationService from "./notification/services/inotification_service.js"
-import FirebaseTokenService from "./uploader/data/services/firebase_token_service.js"
+import FirebaseTokenService from "./shared/data/service/firebase_token_service.js"
 import UploadRouter from "./uploader/entrypoint/routers/upload_router.js"
-import TokenValidator from "./uploader/helpers/token_validator.js"
+import TokenValidator from "./shared/helper/token_validator.js"
 import type ICloudStorage from "./uploader/services/icloud_storage.js"
-import type ITokenService from "./uploader/services/itoken_service.js"
+import type ITokenService from "./shared/services/itoken_service.js"
 import type { Router } from "express"
 import { v2 as cld } from 'cloudinary'
 import admin from "firebase-admin"
@@ -50,11 +50,11 @@ export default class CompositionRoot {
         return UploadRouter.configure(tokenValidator, this.cloudStorage, uploaderRepository)
     }
 
-    public static startNotificationService(): void {
-        const notificationService: INotificationService = new FirebaseNotificationService(this.firebaseAdminService.firebaseApp!)
-        const firebaseNotification = new FirebaseNotifications(notificationService, getFirestore())
-        firebaseNotification.start()
-    }
+    // public static startNotificationService(): void {
+    //     const notificationService: INotificationService = new FirebaseNotificationService(this.firebaseAdminService.firebaseApp!)
+    //     const firebaseNotification = new FirebaseNotifications(notificationService, getFirestore())
+    //     firebaseNotification.start()
+    // }
 }
 
 class Env {
