@@ -12,9 +12,7 @@ import { ApiError, ApiErrorCode } from "../../../shared/models/api_error.js";
 import { ApiSuccess } from "../../../shared/models/api_success.js";
 
 export default class UploadController {
-    constructor(private readonly uploadFileUseCase: UploadFileUseCase, private readonly retrieveFileUseCase: RetrieveFileUseCase) {
-
-    }
+    constructor(private readonly uploadFileUseCase: UploadFileUseCase, private readonly retrieveFileUseCase: RetrieveFileUseCase) {}
 
     public async upload(req: Request, res: Response, next: NextFunction) {
         let filePath = null
@@ -34,12 +32,13 @@ export default class UploadController {
 
     public async retrieve(req: Request, res: Response, next: NextFunction) {
         try {
-            
+            const file_id = req.params["id"]! as string
+            const file = await this.retrieveFileUseCase.execute(file_id, req.userId!)
+            return res.status(200).json(new ApiSuccess({ message: "File retrieved successful", data: file, statusCode: 200, success: true }))
         } catch (e) {
-
+            next(e)
         }
     }
-
 
     /**
      * The function creates a write stream for a file to not overload the memory

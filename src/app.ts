@@ -21,17 +21,20 @@ app.get("/", (_req, res) => {
 })
 
 app.get("/health", (_req, res) => {
-    res.status(200).json({ status: "healthy" })
+    res.status(200).json(new ApiSuccess({ data: { status: "healthy" }, message: "All functions operational", statusCode: 200, success: true }))
 })
 
 app.use("/api", CompositionRoot.uploadRouter())
 
-app.all("/*splat", (req, res) => {
-    return new ApiError({ message: "Error 404", options: { code: ApiErrorCode.NOT_FOUND }, statusCode: 404 })
+
+app.all("/{*splat}", (_req, _res, next) => {
+    next(new ApiError({ message: "Error 404", options: { code: ApiErrorCode.NOT_FOUND }, statusCode: 404 }))
 })
 
 app.use(errorHandler)
+
 CompositionRoot.startNotificationService()
+
 app.listen(PORT, (err: any) => {
     if (err) {
         return console.error("Error starting the server:", err)

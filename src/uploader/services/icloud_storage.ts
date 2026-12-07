@@ -7,7 +7,7 @@ export default interface ICloudStorage {
      */
     upload(file: FileUploadReq, filePath: string): Promise<string>
     /**
-     * @returns returns location of file in ephemeral storage
+     * @returns returns the private sharing link of the file
     */
     retrieve(id: string): Promise<string>
     /**

@@ -1,4 +1,3 @@
-import admin from "firebase-admin"
 import type INotificationService from "../services/inotification_service.js";
 import type Message from "../data/models/message.js";
 import type Notification from "../models/notification.js";
@@ -22,6 +21,7 @@ export default class FirebaseNotifications {
                         from: message.from,
                         to: message.to,
                         time: message.time
+                        
                     }
                     await this.notificationService.send(notification)
                 }

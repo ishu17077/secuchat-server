@@ -16,6 +16,7 @@ export default class FirebaseNotificationService implements INotificationService
             // notification:{
             // },
             data: {
+                
                 "message": "New Message",
             },
             android: {},
@@ -24,7 +25,7 @@ export default class FirebaseNotificationService implements INotificationService
         }
         try {
             const response = await this.firebaseMessaging.send(message)
-            // console.log(`[${new Date().toISOString()}] Successfully sent a message: ${response}`)
+            console.log(`[${new Date().toISOString()}] Successfully sent a message: ${response}`)
         } catch (err) {
             console.error(`[${new Date().toISOString()}] Error sending a message: `, err)
             throw err

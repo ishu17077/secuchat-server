@@ -3,7 +3,6 @@ import FirebaseNotificationService from "./notification/data/services/firebase_n
 import FirebaseNotifications from "./notification/helpers/firebase_notifications.js"
 import type INotificationService from "./notification/services/inotification_service.js"
 import FirebaseTokenService from "./uploader/data/services/firebase_token_service.js"
-import VercelBlobStorage from "./uploader/data/services/vercel_blob_storage.js"
 import UploadRouter from "./uploader/entrypoint/routers/upload_router.js"
 import TokenValidator from "./uploader/helpers/token_validator.js"
 import type ICloudStorage from "./uploader/services/icloud_storage.js"
@@ -15,11 +14,14 @@ import CloudinaryCloudStorage from "./uploader/data/services/clodinary_cloud_sto
 import axios from "axios"
 import FirebaseAdminService from "./shared/services/firebase_admin_service.js"
 import { getFirestore } from "firebase-admin/firestore"
+import UploaderRepository from "./uploader/data/repository/uploader_repository.js"
+import mongo, { MongoClient } from "mongodb"
 
 export default class CompositionRoot {
     private static firebaseAdminService: FirebaseAdminService
     private static tokenService: ITokenService
     private static cloudStorage: ICloudStorage
+    private static mongoClient: MongoClient
 
     public static configure(): void {
         Env.configure()
@@ -38,11 +40,14 @@ export default class CompositionRoot {
             cloud_name: Env.cloudinaryCloudName,
             api_secret: Env.cloudinaryApiSecret,
         }), axios.create())
+        this.mongoClient = new MongoClient(Env.mongoDbUri)
+
     }
 
     public static uploadRouter(): Router {
         const tokenValidator = new TokenValidator(this.tokenService)
-        return UploadRouter.configure(tokenValidator, this.cloudStorage)
+        const uploaderRepository = new UploaderRepository(this.mongoClient.db("uploads"))
+        return UploadRouter.configure(tokenValidator, this.cloudStorage, uploaderRepository)
     }
 
     public static startNotificationService(): void {

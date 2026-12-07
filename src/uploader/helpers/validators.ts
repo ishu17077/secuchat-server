@@ -1,4 +1,4 @@
-import { header, validationResult } from "express-validator"
+import { header, param, query, validationResult } from "express-validator"
 import { type Request, type Response, type NextFunction } from "express"
 import { ApiError, ApiErrorCode } from "../../shared/models/api_error.js"
 import { FileType } from "../domain/file.js"
@@ -17,7 +17,7 @@ export const uploadValidation = () => {
 
 export const retrieveValidation = () => {
     return [
-        
+        param("id", "file id cannot be empty").isString().isUUID()
     ]
 }
 
